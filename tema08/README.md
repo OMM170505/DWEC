@@ -16,7 +16,7 @@ El formulario recién cargado, con mi nombre en la navbar y los dos fieldset, «
 
 <img src="capturas/b-ej2-navegador.png" alt="El mensaje del navegador sobre un campo" width="600">
 
-Antes de poner `novalidate`, el navegador para el envío y saca su propio globo en el primer campo que falla. Al quitar el `required` con F12 y enviar el campo vacío, el formulario se envía sin quejarse: cualquiera puede cambiar el HTML de su navegador, así que el servidor tiene que validar siempre.
+Antes de poner `novalidate`, el navegador para el envío y saca su propio globo en el primer campo que falla: con «Oliver 123» el `pattern` del nombre no se cumple y debajo aparece el `title` del campo. Al quitar el `required` con F12 y enviar el campo vacío, el formulario se envía sin quejarse: cualquiera puede cambiar el HTML de su navegador, así que el servidor tiene que validar siempre.
 
 ### c) Ejercicio 3: lo que llega por GET
 
@@ -50,4 +50,4 @@ Validando con JavaScript decido yo el texto de cada error, lo enseño junto a su
 
 ## Uso de IA
 
-He usado Claude (Anthropic) para ayuda del código y el README a partir del enunciado y la plantilla.
+He usado Claude (Anthropic) para ayuda del código y el README a partir del enunciado y la plantilla. También para sacar las capturas en mi equipo: abrió mi página en mi Chrome desde un servidor local, rellenó el formulario con un script y guardó las imágenes en `capturas/`. Después las he revisado una a una.
