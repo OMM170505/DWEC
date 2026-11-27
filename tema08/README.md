@@ -50,4 +50,4 @@ Validando con JavaScript decido yo el texto de cada error, lo enseño junto a su
 
 ## Uso de IA
 
-He usado Claude (Anthropic) para ayuda del código y el README a partir del enunciado y la plantilla. También para sacar las capturas en mi equipo: abrió mi página en mi Chrome desde un servidor local, rellenó el formulario con un script y guardó las imágenes en `capturas/`. Después las he revisado una a una.
+He usado Claude (Anthropic) para ayuda del código y el README a partir del enunciado y la plantilla. 
