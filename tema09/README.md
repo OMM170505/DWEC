@@ -36,7 +36,7 @@ En la lista, las ideas nuevas se tachan y se borran sin tener ningún manejador 
 
 <img src="capturas/e-ej6-cookies.png" alt="La página en tema oscuro con el saludo leído de las cookies" width="600">
 
-Después de guardar con el tema oscuro y recargar, la página lee las cookies y aplica el tema. En `document.cookie` están `nombre` (codificado con `encodeURIComponent`) y `tema`. Cada cookie lleva `max-age` (30 días en segundos), `path=/` (válida en todo el sitio) y `SameSite=Lax` (no se envía en peticiones de otras webs). Para borrarlas se escriben vacías con `max-age=0` y el mismo `path`.
+La página entera: después de guardar con el tema oscuro y recargar, la página lee las cookies y aplica el tema; después volví a probar los otros cinco ejercicios para que se vea todo funcionando. En `document.cookie` están `nombre` (codificado con `encodeURIComponent`) y `tema`. Cada cookie lleva `max-age` (30 días en segundos), `path=/` (válida en todo el sitio) y `SameSite=Lax` (no se envía en peticiones de otras webs). Para borrarlas se escriben vacías con `max-age=0` y el mismo `path`.
 
 ## Reflexión
 
