@@ -84,16 +84,50 @@ function marcar(etiqueta, pulsada) {
   etiqueta.classList.toggle("text-bg-light", !pulsada);
 }
 
-// TODO: keydown en #teclas: escribe e.key en #tecla y e.code en #codigo, y marca #mayus, #ctrl y #alt con
-//       marcar() según e.shiftKey, e.ctrlKey y e.altKey. Rastro en la consola con los dos valores.
+const mayus = document.querySelector("#mayus");
+const ctrl = document.querySelector("#ctrl");
+const alt = document.querySelector("#alt");
 
-// TODO: keydown en #soloCifras. Si la tecla es un carácter (e.key.length === 1), no es una cifra y no se está
-//       pulsando Ctrl (e.ctrlKey), cancélala con e.preventDefault() y explica en #aviso2 qué ha pasado,
-//       por ejemplo: «a» no es una cifra: no se escribe. Si no, vacía #aviso2.
-//       Las teclas especiales (Backspace, Tab, las flechas) tienen nombres largos: así siguen funcionando.
+// e.key: el carácter que sale ("a" o "A"); e.code: la tecla física ("KeyA" en los dos casos)
+teclas.addEventListener("keydown", (e) => {
+  tecla.textContent = e.key;
+  codigo.textContent = e.code;
+  marcar(mayus, e.shiftKey);
+  marcar(ctrl, e.ctrlKey);
+  marcar(alt, e.altKey);
+  console.log(`Ejercicio 2 · key: ${e.key} · code: ${e.code}`);
+});
 
-// TODO: el atajo. keydown en document: si e.key es "Escape", limpia los registros de los ejercicios 1 y 3,
-//       la casilla #teclas y las etiquetas #tecla y #codigo (vuelven a «–»).
+// Solo cifras: se cancelan los caracteres (nombre de una letra) que no son cifras.
+// Las teclas especiales tienen nombres largos ("Backspace", "Tab", "ArrowLeft") y los atajos llevan Ctrl
+const soloCifras = document.querySelector("#soloCifras");
+const aviso2 = document.querySelector("#aviso2");
+soloCifras.addEventListener("keydown", (e) => {
+  const esCaracter = e.key.length === 1;
+  const esCifra = /^[0-9]$/.test(e.key);
+  if (esCaracter && !esCifra && !e.ctrlKey) {
+    e.preventDefault();
+    aviso2.textContent = `«${e.key}» no es una cifra: no se escribe.`;
+    console.log(`Ejercicio 2 · bloqueada la tecla ${e.key}`);
+  } else {
+    aviso2.textContent = "";
+  }
+});
+
+// Atajo para toda la página: Esc limpia los registros y la casilla de las teclas
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    limpiarRegistro1();
+    registro3.textContent = "";
+    teclas.value = "";
+    tecla.textContent = "–";
+    codigo.textContent = "–";
+    marcar(mayus, false);
+    marcar(ctrl, false);
+    marcar(alt, false);
+    console.log("Ejercicio 2 · Esc: registros limpios");
+  }
+});
 
 
 // ============================================================
