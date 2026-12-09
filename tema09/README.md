@@ -30,7 +30,7 @@ En la lista, las ideas nuevas se tachan y se borran sin tener ningún manejador 
 
 <img src="capturas/d-ej5-regex.png" alt="Los cinco campos comprobados y el texto con los teléfonos ocultos" width="600">
 
-«1234ABC» falla porque la A es una vocal, y «53000» porque la provincia 53 no existe. `^` y `$` obligan a que la expresión cubra el texto entero; sin ellos, «x612345678x» pasaría como teléfono. Sin la `g`, `replace()` solo oculta el primer teléfono y `match()` devuelve solo la primera coincidencia.
+«512345678» falla porque un teléfono no puede empezar por 5, y «1234ABC» porque la A es una vocal. `^` y `$` obligan a que la expresión cubra el texto entero; sin ellos, «x612345678x» pasaría como teléfono. Sin la `g`, `replace()` solo oculta el primer teléfono y `match()` devuelve solo la primera coincidencia.
 
 ### e) Ejercicio 6: preferencias en cookies
 
