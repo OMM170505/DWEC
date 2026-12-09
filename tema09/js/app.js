@@ -2,17 +2,12 @@
   Tarea 9 · DWEC · Oliver Montes Marcos
   Laboratorio de eventos.
 
-  Cómo usar esta plantilla:
-  · El HTML ya está hecho. Escribe tu código donde pone TODO y, cuando termines, borra el TODO.
-  · Los eventos, con addEventListener. El atributo onclick y la propiedad .onclick solo salen
-    en el ejercicio 1, para compararlos.
-  · Flechas en los callbacks; declaración, function nombre() { ... }, para las funciones con nombre.
-    Dentro de una flecha, this NO es el elemento: usa e.target o e.currentTarget.
-  · Los resultados se pintan en la página con createElement, textContent, classList y append.
-    Nada de alert().
-  · Cada ejercicio deja también su rastro en la consola con console.log().
-  · let y const, nunca var. Compara siempre con ===. Comillas rectas.
-  · El ejercicio 6 (cookies) solo funciona con Live Server, no abriendo el archivo con doble clic.
+  Seis ejercicios: formas de enganchar un evento, teclado, captura y burbujeo,
+  delegación, expresiones regulares y cookies.
+  · Eventos con addEventListener (el atributo y la propiedad onclick, solo en el ejercicio 1).
+  · Flechas en los callbacks, con e.target o e.currentTarget en vez de this.
+  · Los resultados se pintan en la página y dejan rastro en la consola.
+  · El ejercicio 6 (cookies) hay que abrirlo con Live Server, no con doble clic.
 */
 
 console.log("app.js cargado");
@@ -303,17 +298,22 @@ function guardarCookie(nombre, valor) {
   document.cookie = `${nombre}=${encodeURIComponent(valor)}; max-age=${TREINTA_DIAS}; path=/; SameSite=Lax`;
 }
 
-// TODO: devuelve el valor de la cookie con ese nombre, decodificado con decodeURIComponent(), o null si no está.
-//       document.cookie es un texto: "tema=oscuro; nombre=Luc%C3%ADa". Trocéalo con split("; ") y busca con
-//       find() el trozo que empieza (startsWith) por `${nombre}=`. El valor es todo lo que va detrás de ese "=":
-//       no uses split("="), que se pierde lo que haya detrás de un segundo "=".
+// Devuelve el valor de una cookie, decodificado, o null si no está.
+// document.cookie es un texto como "tema=oscuro; nombre=Luc%C3%ADa"
 function leerCookie(nombre) {
-
+  const prefijo = `${nombre}=`;
+  const trozo = document.cookie.split("; ").find((c) => c.startsWith(prefijo));
+  if (trozo === undefined) {
+    return null;
+  }
+  // Todo lo que va detrás del primer "=", aunque el valor tenga más "="
+  return decodeURIComponent(trozo.substring(prefijo.length));
 }
 
-// TODO: vuelve a escribir la cookie vacía, con max-age=0 y el mismo path=/.
+// Para borrarla se escribe vacía con max-age=0 y el MISMO path con que se guardó
 function borrarCookie(nombre) {
-
+  document.cookie = `${nombre}=; max-age=0; path=/; SameSite=Lax`;
+  console.log(`Ejercicio 6 · cookie borrada: ${nombre}`);
 }
 
 // Ya está hecha: pone toda la página en tema claro u oscuro (el atributo data-bs-theme de Bootstrap)
@@ -321,20 +321,51 @@ function aplicarTema(tema) {
   document.documentElement.setAttribute("data-bs-theme", tema === "oscuro" ? "dark" : "light");
 }
 
-// TODO: lee las cookies "nombre" y "tema" y:
-//       · aplica el tema (si no hay cookie, el claro) y marca su botón: #temaClaro o #temaOscuro (checked);
-//       · pon el nombre en #nombre6 (o vacía la casilla si no hay);
-//       · escribe en #saludo «Hola, Lucía. Tu tema es el oscuro.» o «No hay preferencias guardadas.»;
-//       · enseña en #verCookies lo que hay en document.cookie, o «(vacío)».
+// Lee las cookies y lo aplica todo: tema, formulario, saludo y contenido de document.cookie
 function mostrarPreferencias() {
+  const nombre = leerCookie("nombre");
+  const tema = leerCookie("tema") === "oscuro" ? "oscuro" : "claro";
 
+  aplicarTema(tema);
+  document.querySelector(tema === "oscuro" ? "#temaOscuro" : "#temaClaro").checked = true;
+  nombre6.value = nombre === null ? "" : nombre;
+
+  const saludo = document.querySelector("#saludo");
+  if (nombre === null) {
+    saludo.textContent = "No hay preferencias guardadas.";
+  } else {
+    saludo.textContent = `Hola, ${nombre}. Tu tema es el ${tema}.`;
+  }
+
+  document.querySelector("#verCookies").textContent = document.cookie === "" ? "(vacío)" : document.cookie;
+  console.log(`Ejercicio 6 · cookies: ${document.cookie}`);
 }
 
-// TODO: submit de #formPrefs: cancela el envío. Si #nombre6 está vacío (trim), "is-invalid" y no sigas.
-//       Si no, guarda las cookies "nombre" y "tema" (el valor del radio marcado: [name='tema']:checked)
-//       y llama a mostrarPreferencias().
+// Guardar: si no hay nombre, se marca el campo y no se guarda nada
+formPrefs.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const nombre = nombre6.value.trim();
+  if (nombre === "") {
+    nombre6.classList.add("is-invalid");
+    console.log("Ejercicio 6 · nombre vacío, no se guarda");
+    return;
+  }
+  nombre6.classList.remove("is-invalid");
+  const tema = document.querySelector("[name='tema']:checked").value;
+  guardarCookie("nombre", nombre);
+  guardarCookie("tema", tema);
+  console.log(`Ejercicio 6 · guardado: ${nombre}, ${tema}`);
+  mostrarPreferencias();
+});
 
-// TODO: clic en #borrarPrefs: borra las dos cookies, vacía el formulario con reset() y llama a mostrarPreferencias().
+// Borrar las dos cookies y volver al estado inicial
+document.querySelector("#borrarPrefs").addEventListener("click", () => {
+  borrarCookie("nombre");
+  borrarCookie("tema");
+  formPrefs.reset();
+  nombre6.classList.remove("is-invalid");
+  mostrarPreferencias();
+});
 
 // Al cargar la página: lo que haya guardado de la otra vez
 mostrarPreferencias();
