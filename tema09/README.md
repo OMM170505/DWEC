@@ -53,4 +53,4 @@ La página entera: después de guardar con el tema oscuro y recargar, la página
 
 ## Uso de IA
 
-He usado Claude (Claude Code, en VS Code) para resolver los TODO de `js/app.js` y preparar un borrador de este README. Después [explica qué hiciste tú: por ejemplo, revisé el código línea a línea, lo probé con Live Server y la consola abierta, cambié …, hice las capturas en mi equipo y escribí la reflexión].
+He usado Claude (Claude Code, en VS Code) para resolver parte del `js/app.js` y explicacion un poco breve del readme. 
