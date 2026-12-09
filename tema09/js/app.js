@@ -152,13 +152,26 @@ function anotar3(e, fase) {
   console.log(`Ejercicio 3 · ${li.textContent}`);
 }
 
-// TODO: a cada caja (#exterior, #medio, #interior: querySelectorAll y forEach) engánchale DOS manejadores de click:
-//       · uno en la fase de captura (true como tercer parámetro) que, si #verCaptura está marcada (checked),
-//         llame a anotar3(e, "captura");
-//       · otro en la de burbujeo (sin tercer parámetro) que llame a anotar3(e, "burbujeo") y que, si #pararEnMedio
-//         está marcada y la caja que escucha es #medio (e.currentTarget.id), pare la propagación con
-//         e.stopPropagation(). Para que se vea, añade « → stopPropagation()» a la última línea:
-//         registro3.lastElementChild.append(" → stopPropagation()").
+// Dos manejadores en cada caja: el evento baja en la captura (exterior → interior)
+// y sube en el burbujeo (interior → exterior)
+document.querySelectorAll("#exterior, #medio, #interior").forEach((caja) => {
+  // Fase de captura: true como tercer parámetro
+  caja.addEventListener("click", (e) => {
+    if (verCaptura.checked) {
+      anotar3(e, "captura");
+    }
+  }, true);
+
+  // Fase de burbujeo: sin tercer parámetro
+  caja.addEventListener("click", (e) => {
+    anotar3(e, "burbujeo");
+    if (pararEnMedio.checked && e.currentTarget.id === "medio") {
+      e.stopPropagation();
+      registro3.lastElementChild.append(" → stopPropagation()");
+      console.log("Ejercicio 3 · propagación parada en medio");
+    }
+  });
+});
 
 
 // ============================================================
