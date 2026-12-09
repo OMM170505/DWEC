@@ -40,22 +40,34 @@ function formaAtributo() {
   anotar1("atributo onclick", "mezcla HTML y JavaScript; solo se ve en código antiguo");
 }
 
-// TODO: forma 2. Selecciona #btnPropiedad y asígnale DOS veces la propiedad onclick, cada vez con una flecha
-//       que llame a anotar1() con un texto distinto: «primer manejador» y «segundo manejador».
-//       Pulsa el botón: ¿cuántas líneas salen? ¿Por qué?
+// Forma 2: la propiedad onclick. Solo guarda UNA función: la segunda asignación machaca a la primera
+const btnPropiedad = document.querySelector("#btnPropiedad");
+btnPropiedad.onclick = () => anotar1("propiedad .onclick", "primer manejador");
+btnPropiedad.onclick = () => anotar1("propiedad .onclick", "segundo manejador (el primero ya no está)");
 
-// TODO: forma 3. Lo mismo con #btnListener, pero con addEventListener("click", ...) dos veces.
+// Forma 3: addEventListener. Cada llamada AÑADE un manejador, así que se ejecutan los dos, en orden
+const btnListener = document.querySelector("#btnListener");
+btnListener.addEventListener("click", () => anotar1("addEventListener", "primer manejador"));
+btnListener.addEventListener("click", () => anotar1("addEventListener", "segundo manejador"));
 
-// TODO: #btnUnaVez, con addEventListener y { once: true } como tercer parámetro. Al pulsarlo, anota una línea
-//       y cambia el texto del botón por «Ya no responde» con e.currentTarget.
-//       ¿Por qué e.currentTarget y no e.target? Pulsa justo en el icono y mira los dos en la consola.
+// { once: true }: el manejador se quita solo después del primer clic
+document.querySelector("#btnUnaVez").addEventListener("click", (e) => {
+  // e.target puede ser el <i> del icono; e.currentTarget siempre es el botón que escucha
+  console.log("Ejercicio 1 · target:", e.target, "currentTarget:", e.currentTarget);
+  anotar1("once", "solo responde al primer clic");
+  e.currentTarget.textContent = "Ya no responde";
+}, { once: true });
 
 // Ya está hecha: vacía el registro (también la usa el atajo del ejercicio 2)
 function limpiarRegistro1() {
   registro1.textContent = "";
 }
 
-// TODO: que #limpiar1 llame a limpiarRegistro1() al pulsarlo.
+// El enlace «Limpiar el registro»
+document.querySelector("#limpiar1").addEventListener("click", () => {
+  limpiarRegistro1();
+  console.log("Ejercicio 1 · registro limpio");
+});
 
 
 // ============================================================
