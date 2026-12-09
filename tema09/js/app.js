@@ -251,26 +251,43 @@ actualizarTotal();
 
 // ^ y $: la expresión tiene que cubrir el texto entero, no solo un trozo
 const REGLAS = {
-  dni: /^[0-9]{8}[A-Z]$/i                                     // ya está hecha: es el modelo
-  // TODO: cp: cinco cifras y, al principio, una provincia de 01 a 52. Pista: tres posibilidades
-  //       entre paréntesis y separadas por | : 0 y una cifra de 1 a 9, de 1 a 4 y cualquier cifra, 5 y de 0 a 2.
-  // TODO: telefono: nueve cifras; la primera, 6, 7, 8 o 9.
-  // TODO: matricula: cuatro cifras, un espacio opcional (?) y tres consonantes, sin vocales, Ñ ni Q.
-  // TODO: correo: algo, una @, algo, un punto y al menos dos letras al final ({2,}, no {2,4}).
-  //       Constrúyela por partes y pruébala en regex101.com antes de ponerla aquí.
+  dni: /^[0-9]{8}[A-Z]$/i,                                    // ocho cifras y una letra
+  cp: /^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$/,                 // provincia 01-52 y tres cifras más
+  telefono: /^[6789][0-9]{8}$/,                               // empieza por 6, 7, 8 o 9 y ocho cifras más
+  matricula: /^[0-9]{4} ?[BCDFGHJKLMNPRSTVWXYZ]{3}$/i,         // sin vocales, Ñ ni Q; espacio opcional
+  correo: /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i          // algo@algo.dos-o-más-letras
 };
 
-// TODO: delegación otra vez. UN solo manejador del evento input en #comprobador (el input de los campos sube):
-//       · el campo es e.target y su expresión, REGLAS[e.target.id];
-//       · escribe la expresión en #patron con String();
-//       · si el valor (trim) está vacío, quita "is-valid" e "is-invalid" y no sigas;
-//       · si no, compruébalo con test() y pon "is-valid" o "is-invalid" (classList.toggle con segundo parámetro).
+// Delegación: un solo manejador de input en el formulario; el input de cada campo sube hasta él
+document.querySelector("#comprobador").addEventListener("input", (e) => {
+  const campo = e.target;
+  const regla = REGLAS[campo.id];
+  document.querySelector("#patron").textContent = String(regla);
 
-// TODO: clic en #ocultar, con la expresión /[6789][0-9]{8}/g (la g: todas las coincidencias, no solo la primera):
-//       · match() sobre el texto de #texto5 para contar los teléfonos (ojo: devuelve null si no hay ninguno);
-//       · replace() para cambiarlos por "*********" y escribir el resultado en #resultado5;
-//       · el total en #aviso5: «Teléfonos ocultados: 3.».
-//       Después prueba a quitar la g: ¿qué cambia?
+  const valor = campo.value.trim();
+  if (valor === "") {
+    campo.classList.remove("is-valid", "is-invalid");
+    return;
+  }
+  const correcto = regla.test(valor);
+  campo.classList.toggle("is-valid", correcto);
+  campo.classList.toggle("is-invalid", !correcto);
+  console.log(`Ejercicio 5 · ${campo.id}: «${valor}» ${correcto ? "correcto" : "incorrecto"}`);
+});
+
+// Ocultar teléfonos: con la g, match() devuelve TODAS las coincidencias y replace() las cambia todas.
+// Sin la g, match() devuelve solo la primera (con su posición) y replace() solo cambia la primera
+document.querySelector("#ocultar").addEventListener("click", () => {
+  const expTelefono = /[6789][0-9]{8}/g;
+  const texto = document.querySelector("#texto5").value;
+
+  const encontrados = texto.match(expTelefono);              // null si no hay ninguno
+  const total = encontrados === null ? 0 : encontrados.length;
+
+  document.querySelector("#resultado5").textContent = texto.replace(expTelefono, "*********");
+  document.querySelector("#aviso5").textContent = `Teléfonos ocultados: ${total}.`;
+  console.log("Ejercicio 5 · teléfonos encontrados:", encontrados);
+});
 
 
 // ============================================================
