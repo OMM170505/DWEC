@@ -40,7 +40,11 @@ La página entera: después de guardar con el tema oscuro y recargar, la página
 
 ## Reflexión
 
-[Escribe aquí tu reflexión con tus palabras, de 5 a 8 líneas. Ideas para responder: el burbujeo hace que un clic en un hijo llegue también al padre, y eso es lo que permite la delegación: un solo manejador en la lista sirve para todos los elementos, también los que se crean después, y no hay que añadir uno a cada `<li>`. Comprobar en el navegador no basta porque el usuario puede desactivar JavaScript o enviar los datos directamente al servidor, así que el servidor siempre tiene que volver a comprobarlos. En una cookie guardaría preferencias (tema, idioma, nombre para saludar), nunca contraseñas, datos bancarios ni nada sensible, porque se leen desde JavaScript y viajan en cada petición.]
+Gracias al burbujeo, un clic en un `<li>` sube hasta la lista, y por eso basta con un solo manejador en `#ideas` para todas las ideas, incluidas las que se crean después sin ningún `addEventListener`. Con la delegación hay menos manejadores, el código es más corto y no hay que acordarse de engancharle uno a cada elemento nuevo.
+
+Comprobar un formato con una expresión regular en el navegador sirve para avisar al usuario al momento, pero no es seguro: se puede desactivar JavaScript, cambiar el código desde F12 o mandar los datos directamente al servidor. Por eso el servidor tiene que volver a comprobarlo todo.
+
+En una cookie guardaría cosas que no importa que se vean, como el tema, el idioma o el nombre para saludar. Nunca guardaría contraseñas, datos bancarios ni datos personales, porque se pueden leer desde JavaScript y viajan en cada petición al servidor.
 
 ## Fuentes
 
@@ -53,4 +57,4 @@ La página entera: después de guardar con el tema oscuro y recargar, la página
 
 ## Uso de IA
 
-He usado Claude (Claude Code, en VS Code) para resolver parte del `js/app.js` y explicacion un poco breve del readme. 
+He usado Claude (Claude Code, en VS Code) para resolver los TODO de `js/app.js`, redactar las explicaciones de las capturas y la reflexión del README, y tomar las capturas con un navegador automático en mi equipo. Después he revisado el código y lo he probado con Live Server y la consola abierta.
