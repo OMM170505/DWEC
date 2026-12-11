@@ -57,4 +57,4 @@ En una cookie guardaría cosas que no importa que se vean, como el tema, el idio
 
 ## Uso de IA
 
-He usado Claude (Claude Code, en VS Code) para resolver los TODO de `js/app.js`, redactar las explicaciones de las capturas y la reflexión del README, y tomar las capturas con un navegador automático en mi equipo. Después he revisado el código y lo he probado con Live Server y la consola abierta.
+He usado Claude (Claude Code, en VS Code) para resolver algunas partes del `js/app.js`. Después he revisado el código y lo he probado con Live Server y la consola abierta.
