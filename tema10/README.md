@@ -30,7 +30,12 @@ Mi bebida es la «Especial Oliver». Oliver tiene 6 letras, así que cuesta 1 + 
 
 <img src="capturas/c-firma.png" alt="El pedido después de quitar una bebida, con mi firma y el registro" width="600">
 
-[El pedido después de quitar una bebida con su ×. ¿Qué observadores se han enterado y qué ha cambiado cada uno?]
+Al quitar una bebida con la ×, el pedido llama a notificar() y avisa a sus cuatro observadores:
+
+pintarPedido vuelve a pintar la lista y el total.
+pintarContador cambia el número de bebidas.
+anotar añade una línea nueva al registro.
+firmar actualiza «Te atiende Oliver · N bebidas».
 
 ## Uso de IA
 

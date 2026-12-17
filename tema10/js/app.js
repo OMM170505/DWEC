@@ -19,7 +19,7 @@
 // TODO: importa aquí lo que usa este archivo, una línea por módulo. Quita las // y ya está:
 import { crearBebida, anadirExtra } from "./bebidas.js";
 import { Pedido } from "./pedido.js";
-import { pintarPedido, pintarContador, anotar } from "./vista.js";
+import { pintarPedido, pintarContador, anotar, firmar } from "./vista.js";
 
 console.log("app.js cargado como módulo");
 
@@ -29,6 +29,10 @@ console.log("app.js cargado como módulo");
 // ============================================================
 
 const pedido = Pedido.obtener();
+pedido.suscribir(pintarPedido);
+pedido.suscribir(pintarContador);
+pedido.suscribir(anotar);
+pedido.suscribir(firmar);
 
 
 // ============================================================
@@ -79,5 +83,6 @@ document.querySelector("#vaciar").addEventListener("click", () => {
   console.log("Pedido vaciado");
 });
 
+pedido.notificar();  // TODO (ejercicio 3): la primera pintura. Al final de todo, pedido.notificar();
 // TODO (ejercicio 3): la primera pintura. Al final de todo, pedido.notificar();
 //       para que los observadores enseñen el pedido vacío nada más abrir la página.
