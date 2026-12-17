@@ -1,5 +1,5 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · Oliver Montes Marcos
   pedido.js: el MODELO del pedido, con dos patrones:
   · SINGLETON: un solo pedido para toda la página, el que devuelve Pedido.obtener();
   · OBSERVADOR: quien quiera enterarse de los cambios se suscribe, y el pedido le avisa.

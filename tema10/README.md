@@ -10,7 +10,7 @@
 > 4. Sustituye las imágenes de `capturas/` por las tuyas, **con el mismo nombre**.
 > 5. Todo lo que va entre [corchetes] es un hueco: cámbialo por lo tuyo. Al terminar, borra este aviso.
 
-[Una o dos líneas: qué hay en esta carpeta y cómo se prueba.]
+«Cafetería con carta, pedido y registro de avisos, hecha con módulos ES y los patrones Factoría, Decorador, Singleton y Observador. Se prueba abriendo index.html con Live Server
 
 ## Capturas
 
@@ -39,4 +39,4 @@ firmar actualiza «Te atiende Oliver · N bebidas».
 
 ## Uso de IA
 
-He utilizado la IA para ayuda de los ejercicios y un poco del Readme.
+He utilizado Claude para ayuda de los ejercicios y un poco del Readme.
