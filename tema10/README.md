@@ -1,6 +1,6 @@
 # Tarea 10 · Cafetería con patrones
 
-**Autor:** [Tu nombre y apellidos] · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
+**Autor:** Oliver Montes Marcos · Desarrollo Web en Entorno Cliente (DWEC) · 2.º DAW · Curso 2026-27
 
 > **Plantilla de la tarea 10.** Cómo usarla:
 >
@@ -18,7 +18,7 @@
 
 <img src="capturas/a-modulos.png" alt="La cafetería con mi nombre y la consola con el error de crearBebida" width="600">
 
-[La página con tu nombre y la consola (F12) después de escribir `crearBebida("cafe")`. ¿Qué error sale y por qué, si la función existe en `bebidas.js`?]
+Al escribir crearBebida("cafe") en la consola sale Uncaught ReferenceError: crearBebida is not defined. La función existe en bebidas.js, pero el código se carga como módulo (type="module"), y todo lo que declara un módulo es privado de ese módulo: no se convierte en global ni se cuelga de window. Solo lo puede usar otro módulo que lo importe, como hace app.js con import { crearBebida, anadirExtra } from "./bebidas.js". La consola no importa nada, así que no la encuentra.
 
 ### b) Ejercicio 2: mi bebida y mi extra
 
