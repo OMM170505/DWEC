@@ -39,4 +39,4 @@ firmar actualiza «Te atiende Oliver · N bebidas».
 
 ## Uso de IA
 
-[Si has usado IA: qué herramienta, para qué y qué hiciste después con su respuesta. Si no la has usado, borra este apartado.]
+He utilizado la IA para ayuda de los ejercicios y un poco del Readme.
