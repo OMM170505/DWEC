@@ -1,5 +1,5 @@
 /*
-  Tarea 10 · DWEC · [Tu nombre y apellidos]
+  Tarea 10 · DWEC · Oliver Montes Marcos
   bebidas.js: la FACTORÍA y los DECORADORES (parte del modelo).
 
   Las clases no se exportan: fuera de este módulo nadie hace new Cafe().
@@ -41,6 +41,15 @@ class Chocolate {
   }
 }
 
+class Especial {
+  constructor() {
+    this.nombre = "Especial Oliver";
+  }
+
+  precio() {
+    return 1.6; // 1 € más 0,10 € por cada letra de tu primer nombre (Oliver tiene 6 letras)
+  } 
+}
 // TODO (ejercicio 2): tu bebida especial. Copia la clase Cafe y cámbiale tres cosas:
 //   · el nombre de la clase: Especial;
 //   · this.nombre: "Especial [tu nombre]", por ejemplo "Especial Lucía";
@@ -58,6 +67,8 @@ export function crearBebida(tipo) {
     case "chocolate":
       return new Chocolate();
     // TODO (ejercicio 2): case "especial": que devuelva tu bebida especial, como los de arriba.
+    case "especial":
+      return new Especial();
     default:
       console.error(`crearBebida: no tenemos «${tipo}» en la carta`);
       return null;
@@ -102,10 +113,18 @@ export function conNata(bebida) {
 //   y copia conLeche cambiando tres cosas: el nombre de la función (conCanela, conHielo…),
 //   el texto que se añade al nombre (" con canela") y lo que suma al precio (como mucho, 0,50 €).
 
+export function conCaramelo(bebida) {
+  return {
+    nombre: `${bebida.nombre} con caramelo`,
+    precio() {
+      return bebida.precio() + 0.3;
+    }
+  };
+}
 
 // Aplica el decorador de un extra por su nombre (el value de la casilla de la carta)
 export function anadirExtra(bebida, extra) {
   // TODO (ejercicio 2): añade tu extra al objeto, como los otros tres: canela: conCanela
-  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata };
+  const DECORADORES = { leche: conLeche, azucar: conAzucar, nata: conNata, caramelo: conCaramelo };
   return DECORADORES[extra](bebida);
 }
