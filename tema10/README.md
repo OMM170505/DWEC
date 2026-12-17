@@ -24,7 +24,7 @@ Al escribir crearBebida("cafe") en la consola sale Uncaught ReferenceError: crea
 
 <img src="capturas/b-especial.png" alt="La carta con mi bebida especial y mi extra, y un pedido con ellas" width="600">
 
-[La carta y un pedido con tu bebida especial, una de ellas con tu extra. ¿Cuánto cuesta tu bebida y por qué? ¿Cuánto cuesta con tu extra?]
+Mi bebida es la «Especial Oliver». Oliver tiene 6 letras, así que cuesta 1 + 0,60 = 1,60 €. Mi extra es el caramelo, que suma 0,30 €, y la «Especial Oliver con caramelo» sale a 1,90 €.
 
 ### c) Ejercicio 3: el pedido avisa
 
